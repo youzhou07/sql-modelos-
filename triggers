@@ -1,0 +1,50 @@
+Estructura general BEFORE INSERT
+
+DELIMITER //
+
+CREATE TRIGGER nombre_trigger
+BEFORE INSERT
+ON Tabla
+FOR EACH ROW
+BEGIN
+
+    DECLARE v_dato TIPO;
+
+    SELECT campo
+    INTO v_dato
+    FROM OtraTabla
+    WHERE id = NEW.campoId;
+
+    IF condicion THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'mensaje error';
+    END IF;
+
+END //
+
+DELIMITER ;
+
+
+
+
+Estructura general AFTER INSERT
+
+DELIMITER //
+
+CREATE TRIGGER nombre_trigger
+AFTER INSERT
+ON Tabla
+FOR EACH ROW
+BEGIN
+
+    IF condicion THEN
+
+        UPDATE OtraTabla
+        SET campo = valor
+        WHERE id = NEW.algo;
+
+    END IF;
+
+END //
+
+DELIMITER ;
