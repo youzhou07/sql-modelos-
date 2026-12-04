@@ -1,0 +1,61 @@
+DELIMITER //
+
+CREATE PROCEDURE nombre_procedimiento(
+    IN p_parametro1 INT,
+    IN p_parametro2 VARCHAR(100)
+)
+BEGIN
+
+    -- Variables
+    DECLARE v_variable1 INT;
+    DECLARE v_variable2 VARCHAR(100);
+
+    -- Manejador de errores (opcional)
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Error';
+    END;
+
+    -- Inicio transacción (si hay varias operaciones)
+    START TRANSACTION;
+
+    -- Obtener datos
+    SELECT campo
+    INTO v_variable1
+    FROM Tabla
+    WHERE condicion;
+
+    -- Validaciones
+    IF condicion THEN
+
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Mensaje de error';
+
+    ELSE
+
+        -- INSERT
+        INSERT INTO Tabla(...)
+        VALUES (...);
+
+        -- Guardar ID generado (si hace falta)
+        SET v_variable2 = LAST_INSERT_ID();
+
+        -- UPDATE
+        UPDATE Tabla
+        SET campo = valor
+        WHERE condicion;
+
+        -- DELETE (si hace falta)
+        DELETE FROM Tabla
+        WHERE condicion;
+
+    END IF;
+
+    -- Confirmar cambios
+    COMMIT;
+
+END //
+
+DELIMITER ;
