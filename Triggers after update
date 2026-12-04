@@ -1,0 +1,13 @@
+DELIMITER //
+
+CREATE TRIGGER registrar_cambio_sueldo
+AFTER UPDATE ON empleados
+FOR EACH ROW
+BEGIN
+    IF OLD.sueldo <> NEW.sueldo THEN
+        INSERT INTO historial_sueldos (empleado_id, antes, despues, fecha)
+        VALUES (OLD.id, OLD.sueldo, NEW.sueldo, NOW());
+    END IF;
+END //
+
+DELIMITER ;
